@@ -1,0 +1,356 @@
+.shell {
+  width: min(1400px, calc(100vw - 48px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.topbar,
+.summaryGrid,
+.mainGrid,
+.sourceRow {
+  display: grid;
+  gap: 16px;
+}
+
+.topbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.topbar h1 {
+  margin: 0;
+}
+
+.topbar p {
+  max-width: 760px;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.refreshButton {
+  align-self: center;
+  min-width: 128px;
+}
+
+.summaryGrid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.summaryCard,
+.panel,
+.sourceCard,
+.statePanel,
+.methodCard,
+.barrelCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.summaryCard {
+  padding: 18px 20px;
+}
+
+.summaryLabel {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-bottom: 10px;
+}
+
+.summaryValue {
+  display: block;
+  font-family: var(--display-font);
+  font-size: clamp(1.6rem, 2vw, 2.35rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.summaryCard p,
+.panelHeader p,
+.methodCard p,
+.sourceCard p,
+.detailStats dt {
+  color: var(--muted);
+}
+
+.summaryCard p {
+  margin: 10px 0 0;
+}
+
+.mainGrid {
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 0.9fr);
+  margin-bottom: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.panelHeader h2,
+.sourceCard h3,
+.methodCard h3 {
+  margin: 0;
+}
+
+.panelHeader p,
+.sourceCard p,
+.methodCard p {
+  margin: 8px 0 0;
+}
+
+.detailPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detailBarrel {
+  display: flex;
+  justify-content: center;
+}
+
+.detailStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.detailStats div {
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+}
+
+.detailStats dt,
+.detailStats dd {
+  margin: 0;
+}
+
+.detailStats dd {
+  margin-top: 6px;
+  font-family: var(--mono-font);
+  font-size: 1.05rem;
+}
+
+.methodCard {
+  padding: 16px;
+  background: var(--surface-alt);
+}
+
+.barrelGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.barrelCard {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  text-align: left;
+}
+
+.barrelCard.isSelected,
+.barrelCard.isHighlighted {
+  border-color: var(--accent-soft);
+  background: #fff3e5;
+}
+
+.barrelVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.barrelBody {
+  position: relative;
+  width: 44px;
+  height: 102px;
+  border: 2px solid var(--accent-deep);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f6e6d5;
+}
+
+.barrelBody::before,
+.barrelBody::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 12px;
+  border: 2px solid var(--accent-deep);
+  border-radius: 999px;
+  background: #f1dcc6;
+}
+
+.barrelBody::before {
+  top: -6px;
+}
+
+.barrelBody::after {
+  bottom: -6px;
+}
+
+.barrelFluid {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0)),
+    linear-gradient(180deg, #d67d3b, #8f4517);
+}
+
+.barrelBand {
+  position: absolute;
+  left: -2px;
+  width: calc(100% + 4px);
+  height: 6px;
+  border-top: 2px solid var(--accent-deep);
+  border-bottom: 2px solid var(--accent-deep);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.bandTop {
+  top: 20px;
+}
+
+.bandMid {
+  top: 47px;
+}
+
+.bandBottom {
+  top: 74px;
+}
+
+.barrelHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.barrelHeading span,
+.barrelMeta {
+  font-family: var(--mono-font);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.barrelPrimary {
+  font-family: var(--display-font);
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.barrelMeta {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.sourceRow {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.sourceCard {
+  padding: 16px 18px;
+}
+
+.statePanel {
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.errorPanel {
+  border-color: #c47349;
+  background: #fff0e6;
+}
+
+.worldMap {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.mapFallback {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background: var(--map-sea);
+  border-radius: 16px;
+}
+
+.marker {
+  cursor: pointer;
+}
+
+.marker text {
+  font-family: var(--mono-font);
+  font-size: 12px;
+  fill: var(--accent-deep);
+}
+
+.markerDays {
+  fill: #fff8ef;
+}
+
+.markerHalo {
+  fill: rgba(169, 85, 34, 0.14);
+}
+
+.markerCore {
+  fill: var(--accent);
+  stroke: #fff4e7;
+  stroke-width: 2px;
+}
+
+.marker.isSelected .markerCore {
+  fill: var(--accent-deep);
+}
+
+@media (max-width: 1100px) {
+  .summaryGrid,
+  .mainGrid,
+  .sourceRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    width: min(100vw - 24px, 1400px);
+    padding-top: 18px;
+  }
+
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+
+  .barrelGrid,
+  .detailStats {
+    grid-template-columns: 1fr;
+  }
+
+  .barrelCard {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
